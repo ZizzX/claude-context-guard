@@ -1,0 +1,11 @@
+{
+  "name": "context-guard",
+  "displayName": "Claude Context Guard",
+  "version": "0.1.0",
+  "description": "Advisory guards for Claude Code context hygiene: flags large whole-file Reads (suggest grep + ranged read) and mid-session edits to prompt-prefix files that would bust the prompt cache.",
+  "author": { "name": "ZizzX" },
+  "homepage": "https://github.com/ZizzX/claude-context-guard",
+  "repository": "https://github.com/ZizzX/claude-context-guard",
+  "license": "MIT",
+  "keywords": ["hooks", "token-optimization", "prompt-cache", "context"]
+}
