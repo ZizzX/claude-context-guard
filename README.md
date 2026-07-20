@@ -23,6 +23,19 @@ Shows how often each guard fired and the top flagged files.
 /plugin install context-guard@claude-context-guard
 ```
 
+Restart Claude Code (or start a new session) — hooks are snapshotted at session start.
+No further setup: the guards are fully passive, they fire on their own when a risky
+`Read`/`Edit`/`Write` is about to happen.
+
+## Update
+
+```
+/plugin marketplace update claude-context-guard
+```
+
+then restart Claude Code (or start a new session) so the updated hooks are picked up.
+To remove: `/plugin uninstall context-guard@claude-context-guard`.
+
 ## Tuning (env vars)
 
 | Var | Default | Meaning |
@@ -34,5 +47,6 @@ Shows how often each guard fired and the top flagged files.
 
 - [claude-model-router](https://github.com/ZizzX/claude-model-router) — routes subagent work to cheaper models, reports real per-model spend.
 - [claude-output-trim](https://github.com/ZizzX/claude-output-trim) — losslessly shrinks oversized tool outputs.
+- [claude-image-offload](https://github.com/ZizzX/claude-image-offload) — keeps images out of the main context (vision subagent + persistent text handoff).
 
-The trio covers the three token leaks: model price (router), output bloat (trim), context habits (guard).
+The quartet covers the four token leaks: model price (router), output bloat (trim), context habits (guard), image cache-busts (image-offload).
